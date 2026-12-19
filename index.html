@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>وكيلي</title>
-<meta name="description" content="وكيلي: وكيلك الشخصي. اكتب بالمصري وهو يرد عليك، ويفتكر اللي قلتهوله.">
+<meta name="description" content="وكيلي: وكيلك الشخصي. بيدور في النت، بيفتح اللينكات، بينفذ كود، وبيخلص الطلبات اللي فيها كذا خطوة — بالمصري.">
 <meta name="theme-color" content="#0B0C0F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -17,21 +17,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
-<!-- ══════════════════════════════════════════════════════════════
-     عدّل من هنا
-
-     • الكلام اللي بيظهر في التطبيق موجود تحت في نفس الملف ده.
-     • واللون الأساسي موجود هنا تحت في السطور اللي بعد كده.
-     • بعد أي تعديل: انزل تحت خالص ودوس Commit changes.
-     ══════════════════════════════════════════════════════════════ -->
-<style>
-  :root{
-    /* اللون الأساسي (الذهبي). غيّر الكود اللي جنبه */
-    --accent:#E9B44C;
-    /* لون الكلام اللي بيظهر فوق اللون الأساسي */
-    --accent-ink:#1A1405;
-  }
-</style>
 </head>
 <body>
 
@@ -51,12 +36,12 @@
 <main class="chat" id="chat" aria-live="polite">
   <div class="empty" id="empty">
     <div class="empty-mark" aria-hidden="true"></div>
-    <h1>أهلاً بيك</h1>
-    <p>اكتب اللي في دماغك بالمصري، وأنا أرد عليك. وكل حاجة بتقولها عن نفسك بفتكرها المرة الجاية.</p>
+    <h1>اطلب أي حاجة</h1>
+    <p>مش شات بس. بيدور في النت، بيفتح اللينكات ويقراها، بينفذ كود، وبيخلص الطلب اللي فيه كذا خطوة لوحده — وبيفتكر اللي قلتهوله.</p>
     <div class="chips">
-      <button class="chip" data-say="رتب لي يومي النهاردة بأهم ٣ حاجات">رتب لي يومي النهاردة</button>
-      <button class="chip" data-say="اكتب لي رسالة قصيرة لصاحب الشقة عن مشكلة المية">اكتب رسالة لصاحب الشقة</button>
-      <button class="chip" data-say="اشرح لي الفرق بين الـ API والسيرفر في سطرين">اشرح لي حاجة تقنية</button>
+      <button class="chip" data-say="دوّر على سعر الذهب النهاردة في مصر وقولي المصدر">سعر الذهب النهاردة</button>
+      <button class="chip" data-say="افتح https://ar.wikipedia.org/wiki/مصر واقراها وقولي أهم ٣ حقائق">افتح لينك واقرأه</button>
+      <button class="chip" data-say="احسب ١٧٪ ضريبة على ٤٣٥٠ جنيه وقولي الباقي">احسبلي حاجة</button>
     </div>
   </div>
   <div class="msgs" id="msgs"></div>
@@ -65,7 +50,7 @@
 <form class="composer" id="composer" autocomplete="off">
   <div class="composer-inner">
     <label class="sr" for="input">رسالتك</label>
-    <textarea id="input" rows="1" placeholder="اكتب هنا…" enterkeyhint="send" autocapitalize="sentences"></textarea>
+    <textarea id="input" rows="1" placeholder="اطلب أي حاجة…" enterkeyhint="send" autocapitalize="sentences"></textarea>
     <button type="submit" class="send" id="sendBtn" aria-label="ابعت">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 3.5 10.5l6.5 2.5 2.5 6.5z"/><path d="M20 4 10 14"/></svg>
     </button>
@@ -84,9 +69,10 @@
 
       <section class="card">
         <div class="card-head"><h3>المحرّك</h3><span class="state" id="engineState">…</span></div>
-        <p class="card-p">الردود بتيجي من موديل حقيقي على السيرفر، مش من الصفحة. مفيش مفتاح ولا بيانات شخصية جوّه الصفحة اللي بتفتحها.</p>
+        <p class="card-p">الردود والأدوات كلها على السيرفر، مش من الصفحة. مفيش مفتاح ولا بيانات شخصية جوّه الصفحة اللي بتفتحها.</p>
         <p class="card-p muted" id="lastModel">آخر رد: —</p>
-        <div class="row"><button class="btn ghost" id="testBtn">اختبر الاتصال</button></div>
+        <p class="card-p muted" id="toolLine">…</p>
+        <div class="row"><button class="btn ghost" id="testBtn">اختبر البحث</button></div>
         <div class="test-out" id="testOut" hidden></div>
       </section>
 
@@ -100,17 +86,20 @@
       <section class="card">
         <div class="card-head"><h3>بيقدر يعمل إيه</h3></div>
         <ul class="canlist">
-          <li class="yes">يرد عليك بالمصري ويكتب ويحلل ويخطط</li>
+          <li class="yes">يدور في النت ويجيب نتايج بالمصادر</li>
+          <li class="yes">يفتح أي لينك ويقرأ اللي فيه ويجاوب منه</li>
+          <li class="yes">ينفذ كود صغير (حساب/ترتيب/مقارنة) في sandbox معزول على جهازك</li>
+          <li class="yes">يخلص طلب فيه كذا خطوة لوحده: دوّر، قارن، اختار</li>
           <li class="yes">يفتكر اللي قلتهوله — على الجهاز ده</li>
-          <li class="no">مش بيفتح مواقع ولا بيبعت رسايل ولا إيميلات</li>
-          <li class="no">مش شايف تليفونك ولا ملفاتك ولا إيميلك</li>
-          <li class="no">مش بيعمل حاجة لوحده من غير ما تكتبله</li>
+          <li class="no">مش بيدفع ولا بيشتري ولا بيحجز</li>
+          <li class="no">مش بيدخل على حساباتك ولا بيقرا إيميلك</li>
+          <li class="no">مش بيبعت رسايل منك ولا بيوصل لملفات تليفونك</li>
         </ul>
       </section>
 
       <section class="card">
         <div class="card-head"><h3>البيانات</h3></div>
-        <p class="card-p">المحادثة والذاكرة محفوظين في المتصفح على الجهاز ده. مفيش حساب ولا مزامنة بين الأجهزة.</p>
+        <p class="card-p">المحادثة والذاكرة محفوظين في المتصفح على الجهاز ده. السيرفر مش بيحفظ محتوى رسايلك. مفيش حساب ولا مزامنة بين الأجهزة.</p>
         <div class="row">
           <button class="btn ghost" id="exportBtn">صدّر نسخة</button>
           <button class="btn danger" id="wipeBtn">امسح كل حاجة</button>
@@ -119,7 +108,7 @@
 
       <section class="card">
         <div class="card-head"><h3>عن النسخة</h3></div>
-        <p class="card-p" id="aboutLine">نسخة ٠٫٢ — أول نسخة فيها موديل حقيقي وذاكرة.</p>
+        <p class="card-p" id="aboutLine">نسخة ٠٫٣</p>
       </section>
 
     </div>
@@ -127,6 +116,7 @@
 </div>
 
 <div class="toast" id="toast" hidden></div>
+<script src="wakeeli-memory.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
